@@ -4,8 +4,33 @@
     {
       "name": "dev",
       "runtimeExecutable": "C:\\Program Files\\nodejs\\node.exe",
-      "runtimeArgs": ["node_modules/vite/bin/vite.js"],
+      "runtimeArgs": [
+        "node_modules/vite/bin/vite.js"
+      ],
       "port": 5173
+    },
+    {
+      "name": "pedersen-local",
+      "runtimeExecutable": "C:\\Program Files\\Git\\bin\\bash.exe",
+      "runtimeArgs": [
+        "-c",
+        "cd /c/Users/blpin/OneDrive/Desktop/PedersenApp && VITE_SUPABASE_URL= VITE_SUPABASE_ANON_KEY= node node_modules/vite/bin/vite.js --host 127.0.0.1 --port 5174 --strictPort"
+      ],
+      "port": 5174
+    },
+    {
+      "name": "phc-product-page",
+      "runtimeExecutable": "npx.cmd",
+      "runtimeArgs": [
+        "--yes",
+        "http-server",
+        "C:\\Users\\blpin\\OneDrive\\Desktop\\PHC-Product-Template",
+        "-p",
+        "4173",
+        "-c-1",
+        "--silent"
+      ],
+      "port": 4173
     }
   ]
 }
