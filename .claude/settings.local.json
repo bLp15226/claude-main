@@ -77,5 +77,47 @@
       "Bash(yt-dlp --skip-download --print \"%\\(title\\)s|%\\(uploader\\)s|%\\(upload_date\\)s|%\\(duration_string\\)s|%\\(id\\)s\" \"https://www.youtube.com/watch?v=BkR7rmB66ug\")",
       "Bash(mkdir -p \"C:\\\\Users\\\\blpin\\\\OneDrive\\\\Desktop\\\\Claude.MD\\\\.claude\\\\skills\\\\_staging\\\\video-intake\\\\eliot-prince-claude-design\\\\sources\")"
     ]
+  },
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "shell": "powershell",
+            "command": "powershell.exe",
+            "args": [
+              "-NoProfile",
+              "-ExecutionPolicy",
+              "Bypass",
+              "-File",
+              "${CLAUDE_PROJECT_DIR}/.claude/scripts/speak-reply.ps1"
+            ],
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "shell": "powershell",
+            "command": "powershell.exe",
+            "args": [
+              "-NoProfile",
+              "-ExecutionPolicy",
+              "Bypass",
+              "-File",
+              "${CLAUDE_PROJECT_DIR}/.claude/scripts/speak-reply.ps1",
+              "-Mode",
+              "stop"
+            ],
+            "async": true
+          }
+        ]
+      }
+    ]
   }
 }
