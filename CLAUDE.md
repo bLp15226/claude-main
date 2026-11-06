@@ -101,7 +101,17 @@ voice, the Three Laws, sign-off authority.)
 Why bother: work from the phone while everything runs on the desktop, so files land in this folder with
 nothing to fetch or merge (a cloud session can only push a branch).
 
-**Everyday route = the Claude desktop app's own Remote Control.** Laptop on and plugged in (lid may be
+**Everyday route (since 2026-11-05, late) = the CLI server, auto-started.** `Claude phone link.cmd` in
+Ben's real Startup folder (`%APPDATA%\Microsoft\Windows\Start Menu\Programs\Startup`, written via
+`\\localhost\C$` because Claude's own `%APPDATA%` is redirected) runs `start "Claude phone link" /min
+start-rc.cmd` at Windows sign-in. So the only desktop step is "laptop on, plugged in, signed in"; Ben
+opens the environment URL (bookmark, in the guide) or the `phone-link-…` / `blp-…` session in the Code tab.
+Verified that night: CLI signed in by Ben, server "Connected · claude-main · main · Capacity 1/32", same
+environment id `env_01A3K73QfFt5UGPJW9Q4c4PC` across two restarts (reattached the existing session
+`blp-graceful-lynx`; the `phone-link` prefix only names new ones); survives closing the launching terminal.
+**Not yet verified from Ben's phone, and not across a reboot.** Delete the Startup file to turn it off.
+
+**Plan B = the Claude desktop app's own Remote Control.** Laptop on and plugged in (lid may be
 closed only while plugged in), Claude app open, one session started on the desktop; the phone opens that session from its Code tab. App setting
 "Connect new sessions to Remote Control" is **On** (verified 2026-11-05), so a session started by hand on
 the desktop is linked automatically. A session Claude starts from another session is **not** (verified:
@@ -129,13 +139,16 @@ detour is what turned 10-28, 11-03 (×2) and 11-05 (×2) into troubleshooting se
   auto-start ON since 2026-11-05** (Ben's OK, Ben flipped it in Settings → Apps → Startup; verified
   StartupTask `ClaudeStartup` State 2 from the real terminal; first try didn't stick, read State 0).
 
-**Backup route — `start-rc.cmd`** (CLI server; lets the phone start new desktop sessions itself). The
-2026-11-05 version checks sign-in first and says so in plain words, offers `claude auth login --claudeai`
-(Ben signs in; Claude never does), runs `claude rc --spawn=same-dir`, and restarts 30 s after `rc` exits.
+**`start-rc.cmd`** (the CLI server behind the everyday route; lets the phone start new desktop sessions
+itself). The 2026-11-05 version checks sign-in first and says so in plain words, offers
+`claude auth login --claudeai` (Ben signs in; Claude never does), runs `claude rc --spawn=same-dir
+--remote-control-session-name-prefix=phone-link`, and restarts 30 s after `rc` exits. The CLI sign-in
+expired on its own once (~2026-10-01): if the link dies, check `claude auth status` in the real terminal.
 Verified in the real CLI 2.1.268: `rc` is a hidden alias of `remote-control`; `--spawn=same-dir|worktree|session`
 and `--capacity` exist; it may prompt "Enable Remote Control? (y/n)" and "Choose [1/2]"; space toggles the
 QR. **`claude rc --help` does not print help; it starts Remote Control.** This route's pinned entry point is
-the environment URL it prints (`https://claude.ai/code?environment=env_...`, new id every restart).
+the environment URL it prints (`https://claude.ai/code?environment=env_...`); under 2.1.259 the id changed
+every restart, under 2.1.268 it held across two restarts on 2026-11-05.
 
 **Traps (still live):**
 - Phone: a new session from the top of the Code tab is a **cloud** session. Tells: `hostname` → `vm`, talk of

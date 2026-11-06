@@ -41,7 +41,7 @@ echo   - If it asks "Enable Remote Control? (y/n)", type y and press Enter.
 echo   - If it asks you to choose 1 or 2, just press Enter.
 echo   - To stop it: close this window.
 echo.
-call claude rc --spawn=same-dir
+call claude rc --spawn=same-dir --remote-control-session-name-prefix=phone-link
 echo.
 echo   The phone link stopped at %TIME%.
 echo   It restarts by itself in 30 seconds. To stop for good, close this window.

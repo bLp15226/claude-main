@@ -1,48 +1,44 @@
 # Connecting Ben's phone to the home laptop
 
-Ben's phone controls Claude on the home laptop. For that to work, the laptop has to be
-**on, awake, plugged in, and running the Claude app**, with one Claude session started on it.
+The laptop links itself to Ben's phone whenever it's **on and signed in to Windows**.
 
-## At the laptop (about 2 minutes)
+## At the laptop: one step
 
-1. **Plug in the charger.** Open the lid for these steps.
-2. **Wake it up.** Press any key, or the power button if the screen is dark. If Windows asks, sign in.
-3. **Open Claude.** It opens by itself after you sign in to Windows. If it isn't on screen, click Start,
-   type `Claude`, press Enter.
-4. **Click Code**, then click **New session**.
-5. **Type `phone link`** and press Enter.
-6. **Wait for the reply** that starts with **"Phone link ready"**. That's it: leave the Claude app open.
+**Make sure it's on, plugged in, and signed in.** If the screen is dark, press a key (or the power
+button) and sign in to Windows. That's all. A small **"Claude phone link"** window starts by itself on the
+taskbar. Leave it alone.
 
-## On Ben's phone (30 seconds)
+## On Ben's phone
 
-1. Open the Claude app and go to **Code**.
-2. **Tap the session called "Phone link"** with today's date. Don't start a new session from the top of
-   the screen: that one runs in the cloud, not on the laptop.
-3. Send **`run hostname`**. The answer must be **`bLp`**. If it says **`vm`**, go back and tap "Phone link".
+1. Open the bookmark to **https://claude.ai/code?environment=env_01A3K73QfFt5UGPJW9Q4c4PC**
+   (save it to the home screen once). Or: Claude app → **Code** → tap the session named
+   **phone-link-…** or **blp-…**.
+2. Send **`run hostname`**. The answer must be **`bLp`**. If it says **`vm`**, you're in the cloud: use the
+   bookmark instead.
 
 ## While Ben is away
 
-- **Don't Shut down or Restart the laptop.** That cuts Ben off until someone at home turns it back on.
-- **Keep it plugged in.** While it's plugged in, closing the lid is fine: the laptop keeps running.
-- **Unplugged, don't close the lid.** On battery, closing it puts the laptop to sleep, which also cuts Ben off.
+- **Don't Shut down or Restart the laptop**, and don't close the "Claude phone link" window.
+- **Keep it plugged in.** Closing the lid is fine while it's plugged in.
 
 ## If this happens, do this
 
 | What Ben says, or what you see | What to do |
 |---|---|
-| Ben's messages get no answer, or his session looks offline | The laptop is off, asleep, or Claude was closed. Do the laptop steps 1–6 again. Ben then taps the **newest** "Phone link". |
-| Ben's `run hostname` answer is `vm` | He opened a cloud session. He goes back to the list and taps "Phone link". Nothing to do at the laptop. |
-| Ben can't find "Phone link" on his phone | Check step 6 finished on the laptop. Ben closes and reopens the Claude app on his phone. Check the laptop's Wi-Fi. |
-| The laptop says it's updating or restarting | Let it finish, sign in, then do steps 3–6. |
-| A black window says "signed out" or "You must be logged in" | That's the old backup method. Close the window and use the steps above. |
+| Ben's messages get no answer | The laptop is off or asleep. Turn it on and sign in to Windows, then wait one minute. |
+| Ben's `run hostname` answer is `vm` | He's in a cloud session. He opens the bookmark instead. |
+| The "Claude phone link" window says **signed out** | Ben signs it in once: he runs `claude auth login --claudeai` at the laptop. Until then, use Plan B. |
+| The laptop says it's updating or restarting | Let it finish, then sign in to Windows. |
 | Claude says it hit a usage limit | Nothing is broken. It works again at the time it shows. |
-| Claude on the laptop shows a question or an "Allow" button | Read it to Ben over the phone and click what he says. |
+| Nothing else works | Use **Plan B** below. |
+
+**Plan B (takes 1 minute):** on the laptop, Claude opens by itself after Windows sign-in (or click Start,
+type `Claude`, press Enter). Click **Code**, then **New session**, type **`phone link`**, press Enter, and
+wait for "Phone link ready". On the phone: Claude app → **Code** → tap **"Phone link"** with today's date.
 
 ---
 
-**For Ben only — the backup.** `start-rc.cmd` (double-click it in the Claude.MD folder) runs the
-older command-line link, which lets the phone start new laptop sessions by itself. It needs a one-time
-sign-in to Ben's Claude account; the window explains how. Not needed for the steps above.
-
-*Written 2026-11-05 and checked on this laptop (`bLp`): Claude desktop app 4.23118, Claude Code CLI
-2.1.268. Button names on the phone may look slightly different after app updates.*
+*Checked on this laptop (`bLp`) 2026-11-05: Claude Code CLI 2.1.268 started by `start-rc.cmd` from the
+Windows Startup folder, Claude desktop app 4.23118. The bookmark address stayed the same across two
+restarts that night; if it ever stops working, use the Code-tab list. Phone button names may differ
+slightly after app updates.*
