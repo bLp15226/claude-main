@@ -95,58 +95,59 @@ voice, the Three Laws, sign-off authority.)
   PreToolUse hook. For the PowerShell tool, add `| Select-Object -Last 40`
   yourself. Prefer plain text over pasted PDFs/screenshots when one exists.
 
-## Remote Control — desktop ↔ phone (VERIFIED WORKING 2026-09-02, CLI 2.1.259)
-Work from the phone while everything executes on the desktop. Files land in
-`C:\Users\blpin\OneDrive\Desktop\Claude.MD` as you go, so when you get home
-there is nothing to fetch, merge, or reconcile. This is the opposite of Claude
-Code on the web, which runs in a cloud container and can only return work by
-pushing a `claude/*` branch.
+## Remote Control — phone ↔ desktop (REWRITTEN 2026-11-05)
+**Plain-language steps, written so Ben's wife can run them: [`docs/phone-remote-control.md`](docs/phone-remote-control.md)
+(printable: `docs/phone-remote-control.pdf`).** Point people there; don't improvise a different routine.
+Why bother: work from the phone while everything runs on the desktop, so files land in this folder with
+nothing to fetch or merge (a cloud session can only push a branch).
 
-**Daily routine:**
-1. Desktop: double-click `start-rc.cmd` in the project root (it `cd`s to its own
-   folder via `%~dp0`, then runs `claude rc`). Leave the window open.
-2. Desktop: press **space** in that window to show the QR code.
-3. Phone: scan the QR. Confirm with "run hostname" — must return `bLp`.
-4. Work from the phone. Come home to finished work already on disk.
+**Everyday route = the Claude desktop app's own Remote Control.** Laptop on and plugged in (lid may be
+closed only while plugged in), Claude app open, one session started on the desktop; the phone opens that session from its Code tab. App setting
+"Connect new sessions to Remote Control" is **On** (verified 2026-11-05), so a session started by hand on
+the desktop is linked automatically. A session Claude starts from another session is **not** (verified:
+it reported `remoteControlState: off`), so the phone can't open those.
 
-**Requirements:** logged in with the claude.ai Pro account (`/login` inside a
-session — Remote Control refuses an unauthenticated CLI). Laptop plugged in and
-lid open, or lid-close set to do nothing. Idle sleep is already `never` on both
-AC and DC (verified via `powercfg`), so only the lid is a risk.
+**When a desktop-app session gets `phone link` (or `claude rc`), do exactly this:** (1) `set_remote_control`
+on `self`, enabled; (2) if the folder isn't Claude.MD, switch to it; (3) rename the session
+`Phone link <Ddd MM-DD>`, e.g. "Phone link Thu 11-05"; (4) run `hostname` (must be `bLp`); (5) reply in at
+most two short lines: "Phone link ready on bLp." then "On the phone: Claude app → Code → tap 'Phone link
+Thu 11-05'." **Never** run `claude rc` in a terminal tab or walk anyone through a CLI login from here; that
+detour is what turned 10-28, 11-03 (×2) and 11-05 (×2) into troubleshooting sessions.
 
-**The trap that cost an hour — starting the session from the wrong place.**
-A session started from the *top level* of the phone's Code tab is a CLOUD
-session in a container, even while the desktop shows `Connected`. It looks
-identical, reports success, and writes nothing you will ever see. Two tells:
-- `hostname` returns `vm` instead of `bLp`.
-- It talks about pushing a branch or opening a PR. A desktop session never needs
-  to push; it writes to disk.
-Also, commits from a cloud container carry a `+0000` timezone offset; this
-machine is CDT. `git log --format='%ai'` exposes it instantly.
-**The reliable entry point is the environment URL the server prints:**
-`https://claude.ai/code?environment=env_...` — that `environment=` parameter is
-what pins the session to this desktop. The id changes every restart, so use the
-spacebar QR rather than saving the link.
+**Why it kept failing (diagnosed 2026-11-05 from the System log, transcripts and the real CLI):**
+- The documented route was `start-rc.cmd` → `claude rc`, which needs the CLI's **own** claude.ai sign-in,
+  separate from the desktop app's. It had silently expired (refresh token ran out ~2026-10-01;
+  `claude auth status` in Ben's real terminal → `loggedIn: false`), so every try said "You must be logged
+  in to use Remote Control".
+- `start-rc.cmd` ran `claude` (itself a batch file) without `call`, so its `pause` never ran and a
+  double-clicked window vanished on any error. Fixed 2026-11-05.
+- The laptop was **shut down** mid-workday (10-28 13:33, 11-03 13:44, 11-05 10:48 via Start → power off;
+  winlogon shutdown with Fast Startup) and someone at home had to restart it and re-link. Lid close was
+  **Sleep**, which also cut the link; **since 2026-11-05 (Ben's OK, Ben ran it) lid close plugged in = Do
+  nothing** (verified `LIDACTION` AC=0, DC still 1 = Sleep). Power button = Sleep. Idle sleep, hibernate
+  and display-off are `never` on AC and DC; Windows Update active hours are 07:00–01:00. **Claude app
+  auto-start ON since 2026-11-05** (Ben's OK, Ben flipped it in Settings → Apps → Startup; verified
+  StartupTask `ClaudeStartup` State 2 from the real terminal; first try didn't stick, read State 0).
 
-**Verified behavior (2.1.259):**
-- `claude rc` — the command. Prompts to enable, then asks spawn mode.
-- Spawn mode `same-dir` (default, what we use) vs `worktree`. Worktree isolates
-  each session in its own git worktree, which re-creates the merge problem this
-  whole setup exists to avoid. Explicit flags: `--spawn=same-dir` / `--spawn=worktree`.
-  `w` toggles it live in the server window.
-- Capacity 32 concurrent sessions. They share one directory — two sessions
-  editing the same file will clobber each other.
-- `claude --remote-control [name]` also exists (single-session variant).
-- Sessions are named from the hostname unless `--remote-control-session-name-prefix`
-  is passed.
+**Backup route — `start-rc.cmd`** (CLI server; lets the phone start new desktop sessions itself). The
+2026-11-05 version checks sign-in first and says so in plain words, offers `claude auth login --claudeai`
+(Ben signs in; Claude never does), runs `claude rc --spawn=same-dir`, and restarts 30 s after `rc` exits.
+Verified in the real CLI 2.1.268: `rc` is a hidden alias of `remote-control`; `--spawn=same-dir|worktree|session`
+and `--capacity` exist; it may prompt "Enable Remote Control? (y/n)" and "Choose [1/2]"; space toggles the
+QR. **`claude rc --help` does not print help; it starts Remote Control.** This route's pinned entry point is
+the environment URL it prints (`https://claude.ai/code?environment=env_...`, new id every restart).
 
-**Provenance note — three corrections in this file were themselves wrong.**
-On 2026-09-02 Claude "corrected" this section to say server mode, `--spawn`, and
-the 32-session cap did not exist. All three were real; the claims came from
-running `--help` against a **2.1.215** binary inside Claude's sandbox, which is a
-frozen overlay and not this machine. The original phone-written notes were
-substantially right. Lesson: `--help` output proves things about *the binary that
-ran*, not about the version installed here. Check the version first.
+**Traps (still live):**
+- Phone: a new session from the top of the Code tab is a **cloud** session. Tells: `hostname` → `vm`, talk of
+  pushing a branch or opening a PR, commits stamped `+0000` (`git log --format='%ai'`).
+- **Claude's own shell tools see a stale CLI.** The desktop app is an MSIX package, so its tools get a
+  package-private copy of `%APPDATA%`: `%APPDATA%\npm\claude` there is 2.1.215 from 2026-07-19 (really in
+  `%LOCALAPPDATA%\Packages\Claude_pzs8sxrjxfjjc\LocalCache\Roaming\npm`). The real install is 2.1.268
+  (npm-global, 2026-09-11). Ground truth: the Terminal panel (`run_in_terminal` runs outside the sandbox) or
+  reads via `\\localhost\C$\Users\blpin\AppData\Roaming\...`. That stale copy produced the three wrong
+  "corrections" of 2026-09-02: `--help` proves things about the binary that ran, not what's installed.
+
+Old CLI routine and the 2.1.259 notes: CLAUDE.archive.md (archived 2026-11-05).
 
 ## Tech stack (CONFIRMED 2026-06-28)
 The app must: install on Android and Chromebook, sync in real time across devices,

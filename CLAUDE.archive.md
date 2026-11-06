@@ -170,3 +170,64 @@ _(section header in the original: "Current status (updated 2026-06-30)")_
 - Realtime sync subscription for groceries — wired & verified end-to-end.
 - Goals/tasks CRUD for Business + Family — built (2026-07-03), pending
   live-browser verification pass.
+
+---
+
+## Remote Control — CLI route (2026-09-02 → 2026-11-05)  [verbatim from CLAUDE.md, archived 2026-11-05]
+
+_(Replaced in CLAUDE.md on 2026-11-05: the everyday route is now the desktop app's own Remote Control, and
+`start-rc.cmd` / `claude rc` became the backup after the CLI's claude.ai sign-in silently expired around
+2026-10-01. The original section follows unchanged, its header demoted one level.)_
+
+### Remote Control — desktop ↔ phone (VERIFIED WORKING 2026-09-02, CLI 2.1.259)
+Work from the phone while everything executes on the desktop. Files land in
+`C:\Users\blpin\OneDrive\Desktop\Claude.MD` as you go, so when you get home
+there is nothing to fetch, merge, or reconcile. This is the opposite of Claude
+Code on the web, which runs in a cloud container and can only return work by
+pushing a `claude/*` branch.
+
+**Daily routine:**
+1. Desktop: double-click `start-rc.cmd` in the project root (it `cd`s to its own
+   folder via `%~dp0`, then runs `claude rc`). Leave the window open.
+2. Desktop: press **space** in that window to show the QR code.
+3. Phone: scan the QR. Confirm with "run hostname" — must return `bLp`.
+4. Work from the phone. Come home to finished work already on disk.
+
+**Requirements:** logged in with the claude.ai Pro account (`/login` inside a
+session — Remote Control refuses an unauthenticated CLI). Laptop plugged in and
+lid open, or lid-close set to do nothing. Idle sleep is already `never` on both
+AC and DC (verified via `powercfg`), so only the lid is a risk.
+
+**The trap that cost an hour — starting the session from the wrong place.**
+A session started from the *top level* of the phone's Code tab is a CLOUD
+session in a container, even while the desktop shows `Connected`. It looks
+identical, reports success, and writes nothing you will ever see. Two tells:
+- `hostname` returns `vm` instead of `bLp`.
+- It talks about pushing a branch or opening a PR. A desktop session never needs
+  to push; it writes to disk.
+Also, commits from a cloud container carry a `+0000` timezone offset; this
+machine is CDT. `git log --format='%ai'` exposes it instantly.
+**The reliable entry point is the environment URL the server prints:**
+`https://claude.ai/code?environment=env_...` — that `environment=` parameter is
+what pins the session to this desktop. The id changes every restart, so use the
+spacebar QR rather than saving the link.
+
+**Verified behavior (2.1.259):**
+- `claude rc` — the command. Prompts to enable, then asks spawn mode.
+- Spawn mode `same-dir` (default, what we use) vs `worktree`. Worktree isolates
+  each session in its own git worktree, which re-creates the merge problem this
+  whole setup exists to avoid. Explicit flags: `--spawn=same-dir` / `--spawn=worktree`.
+  `w` toggles it live in the server window.
+- Capacity 32 concurrent sessions. They share one directory — two sessions
+  editing the same file will clobber each other.
+- `claude --remote-control [name]` also exists (single-session variant).
+- Sessions are named from the hostname unless `--remote-control-session-name-prefix`
+  is passed.
+
+**Provenance note — three corrections in this file were themselves wrong.**
+On 2026-09-02 Claude "corrected" this section to say server mode, `--spawn`, and
+the 32-session cap did not exist. All three were real; the claims came from
+running `--help` against a **2.1.215** binary inside Claude's sandbox, which is a
+frozen overlay and not this machine. The original phone-written notes were
+substantially right. Lesson: `--help` output proves things about *the binary that
+ran*, not about the version installed here. Check the version first.
