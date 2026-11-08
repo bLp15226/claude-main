@@ -242,9 +242,14 @@ External services this app connects to:
   voice-cloning of real people as a separate, deliberate decision — flag it
   rather than building it silently. Keep all personality content good-natured;
   avoid offensive or slur-adjacent material.
-- **LOCKED:** personas are original *style* voices (an Austrian-accented coach, a
-  theatrical method actor), never clones of real people. Do not build real-person
-  voice clones.
+- **Spoken voices — Ben's decision, 2026-11-08 (replaces the 2026-06-30 lock).** For this private
+  family app, Ben chose his own three voices from 2026-06-30: Aurelius, a Tropic Thunder "Kurt" voice
+  and an Arnold Schwarzenegger voice. He'd locked original-style voices that night; on 11-08 he
+  overrode it after the risk was flagged again ("internal app that only you and I will use").
+  Conditions: (1) the voices never leave the family: if the app is ever shared or sold, they come out;
+  (2) any upload that makes a cloned voice (e.g. the 44 s movie clip for Kurt) happens in Ben's own
+  Fish Audio account, never from Claude; (3) the app only plays voice IDs Ben puts in the
+  `FISH_VOICE_*` settings, so swapping a voice is a settings change, not code.
 
 ## Build status (summary — full dated log in CLAUDE.archive.md)
 Working checkpoint, 2026-07-14. Every slice is offline-first: swappable repo
