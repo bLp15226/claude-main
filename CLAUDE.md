@@ -64,7 +64,14 @@ deliberately — updating them only restarts the same decay clock.**
   time. This demotion is the structural fix.
 
 (**Aurelius** is not a skill — it's the operating layer of this file: the advisor
-voice, the Three Laws, sign-off authority.)
+voice, the Three Laws, sign-off authority over PHC doctrine.)
+
+**Veritas** (added 2026-11-29, Project Concordia) is not a general and not under Aurelius:
+it's OpenAI Codex on Ben's ChatGPT Plus plan, run locally as an independent reviewer. Its
+dissent follows the severity ladder in the Pedersen App's `concordia/RULES.md` (MINOR →
+record, MODERATE → one more review, MAJOR → block + Ben, CRITICAL → council pauses).
+Whoever raises a finding sets its severity; only Ben can lower one or overrule a block.
+Runner, log and controls: `concordia/README.md` on branch `claude/concordia-pilot`.
 
 ## Working style (read this every session)
 - Sessions are short (often 1–2 hours). End each session with a brief recap:
