@@ -66,6 +66,14 @@ deliberately — updating them only restarts the same decay clock.**
 (**Aurelius** is not a skill — it's the operating layer of this file: the advisor
 voice, the Three Laws, sign-off authority over PHC doctrine.)
 
+**Code is Aurelius (Ben, 2026-12-02: "Yes, Code is Aurelius").** On the council, Claude Code
+carries the Aurelius role. There is no separate claude.ai "Aurelius" chat to relay briefs to:
+it was the same model working from the same doctrine, so it cost Ben copy-paste and added no
+independence. The council is Code/Aurelius, ChatGPT (Independent Strategic Advisor, through
+the Council Bridge Drive folder, aureliancouncil@gmail.com) and Veritas (through the runner).
+At the start of each session, check `PHC-Council/00-inbox-chatgpt` for replies. Each message
+gives file IDs, and Code locks every file it writes there (writersCanShare=false).
+
 **Veritas** (added 2026-11-29, Project Concordia) is not a general and not under Aurelius:
 it's OpenAI Codex on Ben's ChatGPT Plus plan, run locally as an independent reviewer. Its
 dissent follows the severity ladder in the Pedersen App's `concordia/RULES.md` (MINOR →

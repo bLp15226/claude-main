@@ -11,7 +11,7 @@ Last updated: 2026-12-02 evening (Aurelius directive PHC-2026-12-01-08 / PHC-202
 - [x] Decisions #2, #3, #7, #11, #12: **yes, all five** (2026-12-02). #12 accepted = real docs owned by Ben's main account, re-sharing off; council-account re-sharing for drafts only.
 - [ ] Decisions #1, #4–6, #9, #10 (not ruled yet). Code recommends yes.
 - [x] Stage A, 2026-12-02: council Gmail made, ChatGPT two-way exchange through Drive verified (report: docs/council/2026-12-02-stage-a-report.md).
-- [ ] Aurelius: keep a separate claude.ai Aurelius chat (then test it), or let Code carry the Aurelius role.
+- [x] Aurelius: **Code is Aurelius** (Ben, 2026-12-02). No separate claude.ai Aurelius chat on the council; Stage A tests T5 and the Aurelius rows of T6/T9/T10 no longer apply.
 - [ ] T7: as the council account, try to share "TEST - FICTIONAL - owner-boundary" (should be refused). 30 seconds.
 - [ ] Stage B: a separate yes after Stage A passes, plus the data-controls review (decision 9).
 - [ ] ChatGPT's amendment to PHC-2026-12-02-01 (seven conditions): accept as written.
