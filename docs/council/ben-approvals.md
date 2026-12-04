@@ -39,7 +39,13 @@ an app or our own code; TeemDrop sync verified or checked twice a week.
 - [ ] Policy pages: Code or ChatGPT drafts; still needs the business's legal name and contact details from you.
 - [ ] Supplier check twice a week (inventory and prices): a scheduled task, set up only on your go, once products
       are lined up.
-- [ ] Go on revision 0.4 (your rulings + the answers above) and one more Veritas re-check. Earliest 12-04.
+- [x] Revision 0.4 (your rulings + the re-check's seven fixes): **written 2026-12-03 late on your word** ("Write rev
+      0.4 tonight so it's ready tomorrow"). Pilot 349710c; staging `.claude` 78c9d57.
+- [ ] **Fri 12-04:** paste PHC-2026-12-03-01 into ChatGPT (calendar reminder 8:00 AM), then say "go" for Veritas's
+      re-check of rev 0.4 (spec ready, not opened: `concordia/tasks/2026-12-04-sharpen-the-blade-rev04-recheck.json`).
+- [ ] After Veritas: adopt the plan; confirm Wave 1 = three hero pages (each with bundle tiers and a complementary
+      block); pick the benchmark product (an existing PHC product is fine); filing command for the 3 Dec pricing
+      rules (Beowulf, Quaestor), or keep them in the plan for now.
 
 **Settled or superseded by the 3 Dec rulings:** bundle as hero (bundles are tiers on every page, not a role);
 the competitor-price check for SoapSense and PawShield and the competitor-price defaults (competitor price isn't
