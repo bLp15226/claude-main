@@ -100,6 +100,7 @@ ADDENDUM, LATER ON 3 DEC: BEN'S ANSWERS TO THE SIX QUESTIONS
      - clear shipping times;
      - payment icons only for the payment methods actually enabled.
    - **Real reviews:** collected from real customers after their orders, through a real review profile or app.
+   - **Ben, same night:** "Yes, skip for now." No review badge until real reviews exist.
 3. Landed cost = supplier cost + sales tax + shipping, all in the selling price (same as the 1 Dec ruling). Price = 3x landed cost.
 4. Rounding: always round UP to the next .99. Ben's example: a 3x price of $28.45 becomes $28.99. The price is never below 3x.
 5. Bundles: if a bundle tier puts a bundle under 3x of its own landed cost, it's flagged and Ben evaluates it. A buy-2 discount usually stays above 3x.

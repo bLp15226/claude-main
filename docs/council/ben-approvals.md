@@ -29,9 +29,9 @@ final ads approved one by one for now; "was" price parked, not used (Code advise
 an app or our own code; TeemDrop sync verified or checked twice a week.
 
 **Open:**
-- [ ] Trustpilot: the code isn't tied to a PHC profile, so it shows a rating PHC doesn't have. Code won't install
-      it. OK to go without a review badge until real customers leave real reviews, using honest trust signals
-      meanwhile (refund promise, your own sample photos/video, shipping times)?
+- [x] Trustpilot: the code isn't tied to a PHC profile, so it shows a rating PHC doesn't have. **Yes, skip
+      review badges for now** (Ben, 2026-12-03): honest trust signals until real customers leave real reviews
+      (refund promise, your own sample photos/video, shipping times).
 - [ ] Remove the fake compare-at prices still set on the four products (hidden). Aurelius: yes, since "was"
       prices are parked.
 - [ ] Research tool, WH-1 as ruled 3 Nov: no trial until the first product is live with ads running AND scouting
