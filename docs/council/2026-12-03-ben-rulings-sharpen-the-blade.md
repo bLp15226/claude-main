@@ -88,5 +88,26 @@ QUESTIONS FOR BEN
 5. Bundles: if 10% / 15% off would drop a bundle under 3x of its own cost, should we reduce the discount for that product, or allow it?
 6. "Final ads" means the finished ad images, videos and ad text that would go to Meta. Do you approve every ad one by one, or the whole set for a product at once?
 
+ADDENDUM, LATER ON 3 DEC: BEN'S ANSWERS TO THE SIX QUESTIONS
+1. "Was" prices: Ben's usual practice is a crossed-out price about $10 above the selling price, with or without the word "WAS". He isn't hung up on it for now.
+   - **Aurelius:** a crossed-out higher price next to the real one tells a shopper the same thing as "WAS": that the price came down. So it carries the same problem.
+   - **Parked:** not used. Pages show the real bundle savings. A "Compare at" price against a recorded, real competitor price can be proposed later, product by product.
+2. Trustpilot: the code isn't tied to a PHC profile. It shows a high Trustpilot rating, but no reviews can be read.
+   - **Aurelius:** that shows shoppers a third-party rating PHC doesn't have. Code won't install it.
+   - **Honest trust signals until real reviews exist:**
+     - the refund promise from PHC's own policy;
+     - real photos, plus a short "we ordered it ourselves" note or video from Ben's sample;
+     - clear shipping times;
+     - payment icons only for the payment methods actually enabled.
+   - **Real reviews:** collected from real customers after their orders, through a real review profile or app.
+3. Landed cost = supplier cost + sales tax + shipping, all in the selling price (same as the 1 Dec ruling). Price = 3x landed cost.
+4. Rounding: always round UP to the next .99. Ben's example: a 3x price of $28.45 becomes $28.99. The price is never below 3x.
+5. Bundles: if a bundle tier puts a bundle under 3x of its own landed cost, it's flagged and Ben evaluates it. A buy-2 discount usually stays above 3x.
+6. Final ads: for now Ben approves each ad one by one. The later goal is a full bundle ad set per product, sent for approval together.
+
+Also from Ben:
+- **The bundle discount** can come from a bundle app or from PHC's own code. Aurelius's notes: apps keep billing while the store is paused (verified 1 Dec), and creating or activating a discount stays on the approval map.
+- **TeemDrop's sync:** verify it, or check inventory and prices twice a week.
+
 NEXT
-Revision 0.4 carries these rulings and Ben's answers, then goes back to Veritas (earliest 4 Dec; today's two reviews are used). Real PHC content stays off the Council Bridge until Stage B, so this message travels to ChatGPT by Ben's paste.
+Revision 0.4 carries these rulings and answers, then goes back to Veritas (earliest 4 Dec; today's two reviews are used). Real PHC content stays off the Council Bridge until Stage B, so this message travels to ChatGPT by Ben's paste.

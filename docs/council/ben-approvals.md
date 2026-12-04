@@ -23,20 +23,22 @@ ballpark; competitor price isn't a filter; bundles 10% on 2 / 15% on 3 on every 
 every page; samples bought once a product is ready to promote; test order at go-live; supplier sync + weekly
 checks; policies drafted for you; the 50-store template research; a fixed test product.
 
-**Open, from that brief:**
-- [ ] 1. "Was" prices: use the honest version (real bundle savings, "Compare at" a real competitor price, or a
-      real launch price) instead of a made-up "was" price? Code won't build an invented one.
-- [ ] 2. Trustpilot: is the widget tied to PHC's own Trustpilot profile, showing real reviews of PHC?
-- [ ] 3. Sales tax: in the 3x math (supplier + tax + shipping), or just supplier + shipping?
-- [ ] 4. Rounding: round each 3x price UP to the next .99 ($44.82 → $44.99)?
-- [ ] 5. Bundles: if 10% / 15% off would put a bundle under 3x of its own cost (full shipping per unit), reduce
-      that product's discount, or allow it?
-- [ ] 6. Final ads (finished images, videos and ad text for Meta): approve each ad, or the whole set per product?
-- [ ] Remove the fake compare-at prices from the four products (Aurelius: yes). Tied to question 1.
+**Answered later on 3 Dec (addendum in the same brief):** sales tax, shipping and supplier cost all count in
+landed cost, and price = 3x; round UP to the next .99 ($28.45 → $28.99); a bundle under 3x gets flagged for you;
+final ads approved one by one for now; "was" price parked, not used (Code advised against it); bundle discount via
+an app or our own code; TeemDrop sync verified or checked twice a week.
+
+**Open:**
+- [ ] Trustpilot: the code isn't tied to a PHC profile, so it shows a rating PHC doesn't have. Code won't install
+      it. OK to go without a review badge until real customers leave real reviews, using honest trust signals
+      meanwhile (refund promise, your own sample photos/video, shipping times)?
+- [ ] Remove the fake compare-at prices still set on the four products (hidden). Aurelius: yes, since "was"
+      prices are parked.
 - [ ] Research tool, WH-1 as ruled 3 Nov: no trial until the first product is live with ads running AND scouting
       is the binding limit. Keep it, or ask for a measured replacement.
 - [ ] Policy pages: Code or ChatGPT drafts; still needs the business's legal name and contact details from you.
-- [ ] Weekly supplier check: a scheduled task, set up only on your go.
+- [ ] Supplier check twice a week (inventory and prices): a scheduled task, set up only on your go, once products
+      are lined up.
 - [ ] Go on revision 0.4 (your rulings + the answers above) and one more Veritas re-check. Earliest 12-04.
 
 **Settled or superseded by the 3 Dec rulings:** bundle as hero (bundles are tiers on every page, not a role);
