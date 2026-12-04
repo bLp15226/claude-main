@@ -5,7 +5,7 @@ Business-section to-do feature replaces it. Real items stay OFF the Council Brid
 accepts decision 12 and approves Stage B; the Drive copy in `PHC-Council/20-ben-approvals` is a
 fictional Stage A test file.
 
-Last updated: 2026-12-02 evening (Aurelius directive PHC-2026-12-01-08 / PHC-2026-12-02-01).
+Last updated: 2026-12-03 evening (Veritas review of the Sharpen the Blade plan, T-20261203-429744).
 
 ## Council Bridge
 - [x] Decisions #2, #3, #7, #11, #12: **yes, all five** (2026-12-02). #12 accepted = real docs owned by Ben's main account, re-sharing off; council-account re-sharing for drafts only.
@@ -24,10 +24,19 @@ Last updated: 2026-12-02 evening (Aurelius directive PHC-2026-12-01-08 / PHC-202
 - [ ] Go on Beowulf's competitor-price check for SoapSense and PawShield.
 - [ ] Approve the shipping and refund policy fix (Code drafts it).
 - [ ] Remove the fake compare-at prices from the four products. Aurelius: yes.
-- [ ] Veritas review of the Sharpen the Blade plan v0.1 (spec ready; next free review slot).
+- [x] Veritas review of the plan, 2026-12-03: synced to rev 0.2 first (your 1 Dec pricing ruling + the Phase 0
+      drafts), then reviewed as T-20261203-429744. **BLOCK:** 4 MAJOR (Gate B has no recorded sign-off from you;
+      no end-to-end test before a live launch; the creative workflow allows a generated product image; unknown
+      sales tax can pass the exact-3x price gate), 4 MODERATE, 1 MINOR. Code accepted all nine; escalated to you.
+- [ ] Go on revision 0.3 (fixes all nine) and a Veritas re-check in a new task.
+- [ ] New pricing questions from the review: at what stage rounding happens, and what to do when a $13.33 landed
+      cost gives $39.99 (a cent under $40); what counts as a comparable competitor offer; whether a checkout
+      discount may move the approved exact-3x price.
+- [ ] Wave 1's product mix (how many heroes, complementary products and bundles) before slots are counted.
 
 ## Housekeeping
-- [ ] Close the two superseded council tasks (T-20261130-664053, T-20261130-ea2ce8).
+- [ ] Close the three superseded council tasks (T-20261130-664053, T-20261130-ea2ce8, T-20261201-7ad4b9: each
+      was replaced by a later revision that Veritas approved on 2 Dec).
 - [ ] Park the live-connection task (T-20261130-38a830) as Bridge Phase 4.
 - [ ] Rule on the passkey branch (T-20261129-870fda: V5 a/b, rework fix A).
 - [ ] ChatGPT's roster proposals AR-01 to AR-05.
